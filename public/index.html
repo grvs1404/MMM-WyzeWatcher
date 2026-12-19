@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#050607">
+  <meta name="description" content="WyzeWatcher is a calm, full-screen magic mirror for up to four Wyze cameras.">
+  <title>WyzeWatcher · Magic Mirror</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/demo-feed.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body data-view="loading">
+  <div class="background" aria-hidden="true">
+    <span class="glow glow-a"></span>
+    <span class="glow glow-b"></span>
+    <span class="glow glow-c"></span>
+    <span class="background-grid"></span>
+    <span class="sheen"></span>
+  </div>
+
+  <div id="app">
+    <section id="loading-view" class="view loading-view" aria-live="polite">
+      <span class="brand-mark loader-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" fill="none">
+          <rect x="3" y="3" width="26" height="26" rx="8.5" stroke="currentColor" stroke-width="1.5"/>
+          <circle cx="16" cy="16" r="7.4" stroke="currentColor" stroke-width="1.3" opacity=".7"/>
+          <circle cx="16" cy="16" r="2.4" fill="currentColor"/>
+          <path d="M16 8.6v3.6M23.4 16h-3.6M16 23.4v-3.6M8.6 16h3.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <p class="brand-word">WYZEWATCHER</p>
+      <p class="loading-text">Polishing the glass…</p>
+    </section>
+
+    <section id="auth-view" class="view auth-view" hidden>
+      <div class="auth-shell">
+        <header class="auth-top">
+          <a class="brand" href="/" aria-label="WyzeWatcher home">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 32 32" fill="none">
+                <rect x="3" y="3" width="26" height="26" rx="8.5" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="16" cy="16" r="7.4" stroke="currentColor" stroke-width="1.3" opacity=".7"/>
+                <circle cx="16" cy="16" r="2.4" fill="currentColor"/>
+                <path d="M16 8.6v3.6M23.4 16h-3.6M16 23.4v-3.6M8.6 16h3.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <span class="brand-word">WyzeWatcher</span>
+          </a>
+          <span class="top-chip"><span class="chip-dot"></span>Magic mirror for Wyze cameras</span>
+        </header>
+
+        <div class="auth-layout">
+          <section class="auth-hero" aria-labelledby="hero-title">
+            <p class="eyebrow">YOUR HOME · IN VIEW</p>
+            <h1 id="hero-title">Your home,<br><span class="hero-accent">reflected.</span></h1>
+            <p class="hero-copy">Sign in with your Wyze web credentials. Choose up to four cameras and keep them beside you in a calm, full-screen mirror.</p>
+
+            <ul class="hero-points">
+              <li>
+                <span class="point-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>
+                </span>
+                <div class="point-copy">
+                  <strong>Four cameras, one glance</strong>
+                  <span>Your live feeds share the glass in a tidy, focusable grid.</span>
+                </div>
+              </li>
+              <li>
+                <span class="point-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.4"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/><circle cx="12" cy="15.5" r="1.3" fill="currentColor" stroke="none"/></svg>
+                </span>
+                <div class="point-copy">
+                  <strong>Your credentials stay private</strong>
+                  <span>Your password goes to this mirror server only and is never kept in your browser.</span>
+                </div>
+              </li>
+              <li>
+                <span class="point-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5h7A2.5 2.5 0 0 1 16 7.5v9a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 4 16.5z"/><path d="m16 10.2 3.4-2.1v7.8L16 13.8"/><circle cx="9" cy="12" r="2"/></svg>
+                </span>
+                <div class="point-copy">
+                  <strong>Live, without extra hardware</strong>
+                  <span>Feeds come from your Wyze account over WebRTC. No bridge or extra subscription is needed.</span>
+                </div>
+              </li>
+            </ul>
+
+            <div class="hero-foot">
+              <span class="tiny-label">JUST BROWSING?</span>
+              <button type="button" class="text-button" data-demo-trigger>Preview with demo cameras
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </section>
+
+          <section class="auth-card" aria-labelledby="login-title">
+            <span class="card-glow" aria-hidden="true"></span>
+            <div class="auth-card-head">
+              <span class="step-badge" aria-hidden="true">01</span>
+              <div>
+                <p class="eyebrow">CONNECT</p>
+                <h2 id="login-title">Sign in to Wyze</h2>
+              </div>
+            </div>
+            <p class="card-lead">Use the same email and password as the Wyze app. Wyze also asks for a free developer API key.</p>
+
+            <form id="login-form" novalidate>
+              <div class="field">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" inputmode="email" autocomplete="username" placeholder="you@example.com" spellcheck="false" autocapitalize="none" required>
+              </div>
+              <div class="field">
+                <div class="label-row">
+                  <label for="password">Password</label>
+                  <button type="button" class="field-action" id="toggle-password" aria-label="Show password">Show</button>
+                </div>
+                <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your Wyze password" required>
+              </div>
+              <div class="field-split">
+                <div class="field">
+                  <label for="key-id">API ID</label>
+                  <input id="key-id" name="keyId" type="text" autocomplete="off" placeholder="Key ID" spellcheck="false" autocapitalize="none" required>
+                </div>
+                <div class="field">
+                  <label for="api-key">API key</label>
+                  <input id="api-key" name="apiKey" type="password" autocomplete="off" placeholder="API key" spellcheck="false" autocapitalize="none" required>
+                </div>
+              </div>
+
+              <p class="field-hint">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.2"/><circle cx="12" cy="7.8" r=".9" fill="currentColor" stroke="none"/></svg>
+                <span>Get both values from the <a href="https://developer-api-console.wyze.com/#/apikey/view" target="_blank" rel="noopener noreferrer">Wyze Developer Console<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 16 16 8M9 8h7v7"/></svg></a>. It is free.</span>
+              </p>
+
+              <div id="login-error" class="form-error" role="alert" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5"/><circle cx="12" cy="16.3" r=".9" fill="currentColor" stroke="none"/><path d="M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+                <span id="login-error-text"></span>
+              </div>
+              <div id="auto-login-note" class="form-note" role="status" hidden></div>
+
+              <button type="submit" id="login-submit" class="btn btn-primary btn-block">
+                <span class="btn-label">Sign in &amp; load cameras</span>
+                <span class="btn-spinner" aria-hidden="true"></span>
+                <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </form>
+
+            <div class="card-divider"><span>or take a look around</span></div>
+            <button type="button" class="btn btn-secondary btn-block" data-demo-trigger>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z"/></svg>
+              Explore the demo
+              <span class="demo-tag">No account</span>
+            </button>
+
+            <p class="privacy-note">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.4"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></svg>
+              <span>Credentials stay on this mirror server. They are never saved in this browser.</span>
+            </p>
+          </section>
+        </div>
+
+        <footer class="auth-footer">
+          <span>Unofficial companion for Wyze cameras. Not affiliated with Wyze Labs.</span>
+          <span class="footer-meta">MagicMirror-ready · Up to 4 feeds</span>
+        </footer>
+      </div>
+    </section>
+
+    <section id="mirror-view" class="view mirror-view" hidden>
+      <header class="mirror-header">
+        <div class="mirror-brand">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none">
+              <rect x="3" y="3" width="26" height="26" rx="8.5" stroke="currentColor" stroke-width="1.5"/>
+              <circle cx="16" cy="16" r="7.4" stroke="currentColor" stroke-width="1.3" opacity=".7"/>
+              <circle cx="16" cy="16" r="2.4" fill="currentColor"/>
+              <path d="M16 8.6v3.6M23.4 16h-3.6M16 23.4v-3.6M8.6 16h3.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <div class="mirror-brand-text">
+            <span class="brand-word">WYZEWATCHER</span>
+            <span class="mode-chip" id="mode-chip" data-mode="live">LIVE</span>
+          </div>
+        </div>
+
+        <div class="clock" aria-label="Current time">
+          <div class="clock-time-row">
+            <time id="clock-time">9:41</time>
+            <span id="clock-period">PM</span>
+          </div>
+          <p id="clock-date">Thursday, December 18</p>
+        </div>
+
+        <div class="mirror-actions">
+          <span class="feed-count" id="feed-count">4 / 4 feeds</span>
+          <button type="button" id="open-picker" class="btn btn-glass" aria-label="Choose cameras">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></svg>
+            <span>Cameras</span>
+          </button>
+          <button type="button" id="logout-button" class="icon-btn" aria-label="Sign out" title="Sign out">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4h7a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-7"/><path d="M13 12H4M7 8.5 3.5 12 7 15.5"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="mirror-main">
+        <div id="grid" class="camera-grid" data-count="0"></div>
+        <div id="empty-state" class="empty-state" hidden>
+          <span class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="3"/><circle cx="12" cy="12" r="3.4"/><path d="M8.4 5.5 9.5 3.8h5L15.6 5.5"/></svg>
+          </span>
+          <p class="eyebrow">NOTHING IN VIEW</p>
+          <h2>Your mirror is clear.</h2>
+          <p>Choose up to four cameras and bring your home into view.</p>
+          <button type="button" id="empty-choose" class="btn btn-primary">
+            Choose cameras
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </main>
+
+      <footer class="mirror-footer">
+        <div class="mirror-status">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="session-label">Wyze account</span>
+        </div>
+        <div class="mirror-demo-note" id="demo-note" hidden>Sample scenes · not connected to Wyze</div>
+        <div class="mirror-hint" id="mirror-hint">Select a feed to focus</div>
+      </footer>
+    </section>
+  </div>
+
+  <dialog id="picker-dialog" class="picker-dialog" aria-labelledby="picker-title">
+    <div class="picker-panel">
+      <header class="picker-head">
+        <div>
+          <p class="eyebrow">YOUR VIEW</p>
+          <h2 id="picker-title">Choose cameras</h2>
+          <p class="picker-sub">Pick up to <strong>4</strong> feeds. The order you pick is the order on the glass.</p>
+        </div>
+        <div class="picker-head-right">
+          <span class="picker-count" id="picker-count" aria-live="polite">0 / 4 selected</span>
+          <button type="button" class="icon-btn" id="picker-close" aria-label="Close camera picker">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="picker-toolbar">
+        <p class="picker-hint" id="picker-hint">Selected cameras load together when you apply.</p>
+        <button type="button" class="btn btn-quiet" id="picker-refresh">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.7-3.6L4 9.5"/><path d="M4 5v4.5h4.5"/><path d="M4 13a8 8 0 0 0 14.7 3.6L20 14.5"/><path d="M20 19v-4.5h-4.5"/></svg>
+          <span>Refresh list</span>
+        </button>
+      </div>
+
+      <div id="picker-list" class="picker-list"></div>
+
+      <div id="picker-error" class="form-error picker-error" role="alert" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8v5"/><circle cx="12" cy="16.3" r=".9" fill="currentColor" stroke="none"/><path d="M10.3 3.9 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+        <span id="picker-error-text"></span>
+      </div>
+
+      <footer class="picker-foot">
+        <p class="picker-foot-note" id="picker-foot-note">Selected cameras load together when you apply.</p>
+        <div class="picker-foot-actions">
+          <button type="button" class="btn btn-ghost" id="picker-cancel">Cancel</button>
+          <button type="button" class="btn btn-primary" id="picker-apply">
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span id="picker-apply-label">Show 0 cameras</span>
+            <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </div>
+      </footer>
+    </div>
+  </dialog>
+
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <noscript>
+    <div class="noscript-note">WyzeWatcher needs JavaScript to show your mirror.</div>
+  </noscript>
+</body>
+</html>

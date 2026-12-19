@@ -1,0 +1,10 @@
+node_modules/
+scratch/
+.env
+.env.*
+!.env.example
+research/
+.research/
+tmp/
+*.log
+.DS_Store
