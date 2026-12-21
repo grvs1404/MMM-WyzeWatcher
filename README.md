@@ -136,8 +136,8 @@ The server enforces the four-camera limit. The camera picker also disables extra
 
 | Problem | What to try |
 | --- | --- |
-| Wyze rejects the sign-in | Check the email, password, API ID, and API key. Create a fresh API key if the old one expired or was deleted. |
-| A camera shows **Retrying** | Make sure the camera is online in the Wyze app. Try `WYZE_SUBSTREAM=false`, or keep `WYZE_RELAY=auto` so a TURN relay can be used. |
+| Wyze rejects the sign-in | Check the email, password, API ID, and API key. Use the API ID and API key from the same Wyze account. If you sign in to Wyze with Google or Apple, set a Wyze password in the Wyze app first. Create a fresh API key if the old one expired or was deleted. |
+| A camera shows **Retrying** | Make sure the camera is online in the Wyze app. Check that the server's network allows outbound UDP. A VPN, firewall, or cloud server can block UDP and stop the camera video. Run the mirror on your home network if you can. Try `WYZE_SUBSTREAM=false`, or keep `WYZE_RELAY=auto` so a TURN relay can be used. |
 | Feeds are slow or the mirror is hot | Lower `STREAM_FPS` (for example to `2`). Four simultaneous streams use four FFmpeg processes. |
 | `ffmpeg not found` | Run `npm rebuild ffmpeg-static`, or install FFmpeg on `PATH`. |
 | The camera list is empty | Add the camera in the Wyze app, then use **Refresh list** in the camera picker. |
